@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ulyana — інструкція</title>
+<meta name="description" content="Як працювати з адмінкою магазину Ulyana: товари, наявність, блокнот, відкладене, онлайн-замовлення, повернення, розділи власниці.">
+<link rel="icon" href="ulyana-icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f8f5f0;--card:#fff;--soft:#f0e9e1;--ink:#2b2b27;--muted:#6b655c;--line:#e4ddd3;--accent:#d9c9b9;--warn:#9a3b2e;--warnbg:#f6e4df;--ok:#3d7a46;--okbg:#e3efe4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b19;--card:#262421;--soft:#2f2c28;--ink:#efe9e1;--muted:#b3aa9e;--line:#3a3631;--accent:#5a4c3f;--warn:#f0a093;--warnbg:#3a2522;--ok:#9fd3a6;--okbg:#1f3323}}
+:root[data-theme="dark"]{--bg:#1c1b19;--card:#262421;--soft:#2f2c28;--ink:#efe9e1;--muted:#b3aa9e;--line:#3a3631;--accent:#5a4c3f;--warn:#f0a093;--warnbg:#3a2522;--ok:#9fd3a6;--okbg:#1f3323}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+header{text-align:center;padding:24px 0 8px}
+.logo{width:180px;color:var(--ink)}
+header p{color:var(--muted);margin:8px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
+.links a{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.links a.lt{background:var(--soft);color:var(--ink)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:28px 0}
+nav.toc b{display:block;margin-bottom:6px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc a{color:var(--ink)}
+@media (max-width:620px){nav.toc ol{columns:1}}
+section{margin:44px 0}
+h2{font-size:26px;line-height:1.25;margin:0 0 12px;scroll-margin-top:16px}
+h3{font-size:19px;margin:22px 0 6px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px}
+.k{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:0 7px;font-weight:600;font-size:.92em;white-space:nowrap}
+.note,.warn,.okb{border-radius:14px;padding:12px 16px;margin:14px 0}
+.note{background:var(--soft)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.okb{background:var(--okbg);color:var(--ok)}
+figure{margin:16px 0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+figure.ph img{max-width:360px;margin:0 auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px;text-align:center}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;margin-right:6px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px}
+.top{display:inline-block;margin-top:8px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="logo" viewBox="113 78 566 80" role="img" aria-label="Ulyana"><g fill="currentColor" fill-rule="evenodd"><path d="M113 78H129V126C129 140 138 147.5 151 147.5S176 140 176 126V78H188V126C188 147.5 172 158 150.5 158S113 147.5 113 126Z"/><path d="M227 78H242V148H287.5V158H227Z"/><path d="M284 78H301.5L328.3 112.8L354 78H368L334 124V158H319V123.5Z"/><path d="M407 78H425L458 158H443L432.5 133H394.5L384 158H372ZM413.5 89.8L429.9 127H397.1Z"/><path d="M487 78H503.5L552 136V78H564V158H551L499 95.5V158H487Z"/><path transform="translate(220.5 0)" d="M407 78H425L458 158H443L432.5 133H394.5L384 158H372ZM413.5 89.8L429.9 127H397.1Z"/></g></svg>
+  <p>Інструкція з роботи в адмінці — для власниці й продавчинь</p>
+  <div class="links"><a href="admin/">Відкрити демо-адмінку</a><a class="lt" href="./">Відкрити демо-сайт</a></div>
+</header>
+
+<div class="note"><b>Про демо.</b> Поруч — справжній сайт і адмінка з вигаданими покупчинями й замовленнями. Усе можна натискати: дані зберігаються лише у вашому браузері, а кнопка «Демо» внизу ліворуч → «Почати демо заново» повертає все як було. Відмінності від справжнього магазину: оплата — імітація (гроші не списуються), Face ID підтверджується автоматично, а код власниці показується прямо на екрані замість пошти.</div>
+
+<nav class="toc"><b>Зміст</b><ol>
+<li><a href="#login">Вхід в адмінку</a></li>
+<li><a href="#rule">Головне правило наявності</a></li>
+<li><a href="#products">Сукні: картка, фото, ціна</a></li>
+<li><a href="#stock">Поставка, мінус, продано</a></li>
+<li><a href="#book">Блокнот</a></li>
+<li><a href="#hold">Відкласти для клієнтки</a></li>
+<li><a href="#orders">Онлайн-замовлення</a></li>
+<li><a href="#refuse">Відмова, повернення, обмін</a></li>
+<li><a href="#phone">Замовлення з Instagram і телефону</a></li>
+<li><a href="#chat">Звернення покупців (чат)</a></li>
+<li><a href="#owner">Розділи власниці</a></li>
+<li><a href="#other">Аналітика, меню, налаштування</a></li>
+<li><a href="#faq">Що робити, якщо…</a></li>
+</ol></nav>
+
+<section id="login"><h2>1. Вхід в адмінку</h2>
+<p>Адмінка відкривається на окремій адресі (admin.…). Пароля немає: вхід — <b>Face ID або Touch ID</b> на пристрої, який додано в «Безпеку».</p>
+<ul>
+<li>Натисніть <span class="k">Увійти</span> і підтвердіть обличчям чи пальцем.</li>
+<li>Щоночі о 04:00 вхід закінчується сам — зранку просто увійдіть знову.</li>
+<li>iPad і телефон на Apple ID власниці мають ключ входу автоматично (він синхронізується через iCloud).</li>
+<li>Новий пристрій додає лише власниця: <span class="k">Безпека</span> → <span class="k">Додати ключ</span> → код власниці + Face ID.</li>
+</ul>
+<div class="warn">Не працюйте в адмінці з двох пристроїв одночасно — одна людина, один пристрій. Інакше легко двічі записати один продаж.</div>
+<figure><img src="help/a-work.jpg" alt="Робоче місце адмінки" loading="lazy"><figcaption>«Робоче місце»: звернення покупців угорі, нижче — замовлення, які треба виконати</figcaption></figure>
+</section>
+
+<section id="rule"><h2>2. Головне правило наявності</h2>
+<div class="okb"><b>Наявність сама ніколи не збільшується.</b> Тільки кнопками: <span class="k">Поставка +</span>, видалення помилкового запису в блокноті або <span class="k">Повернути на сайт</span> для посилки, що повернулась у магазин.</div>
+<p>Зменшується наявність так:</p>
+<ul>
+<li><b>онлайн-оплата</b> — сайт сам знімає розмір, щойно покупчиня заплатила;</li>
+<li><b>продаж у магазині</b> — кнопка <span class="k">Продано</span> або <span class="k">+ Продаж у магазині</span>;</li>
+<li><b>брак, загубили, помилка</b> — <span class="k">Мінус −</span> з причиною;</li>
+<li><b>відкладене</b> — на сайті такого розміру не видно, доки його не знімуть.</li>
+</ul>
+<p>Якщо гроші за онлайн-замовлення повернули, а сукня фізично лишилась у магазині, адмінка покаже підказку — але кількість не змінить. Перевірте сукню й натисніть <span class="k">Поставка +</span> самі.</p>
+</section>
+
+<section id="products"><h2>3. Сукні: картка, фото, ціна</h2>
+<p><span class="k">Товари</span> → список суконь. Пошук працює так само, як на сайті: за назвою, кольором, розміром чи артикулом.</p>
+<figure><img src="help/a-products.jpg" alt="Список товарів" loading="lazy"><figcaption>Список суконь: артикул, ціна й скільки кожного розміру є</figcaption></figure>
+<h3>Нова сукня</h3>
+<ol>
+<li><span class="k">+ Нова сукня</span> → назва й ціна → підтвердити Face ID.</li>
+<li>Додайте фото: <span class="k">Додати фото</span>. Кожне фото обрізається під формат 3:4 — повзунком вибираєте кадр. Перше фото — головне в каталозі; стрілками міняєте порядок.</li>
+<li>Розміри: у полі «Швидко» напишіть <i>S, M, L</i> → <span class="k">Додати розміри</span>. Кілька кольорів — <span class="k">+ Додати колір</span>.</li>
+<li>Кількість кожного розміру — кнопкою <span class="k">Поставка +</span>.</li>
+<li>Поставте галочку «Показувати на сайті» → <span class="k">Зберегти</span>.</li>
+</ol>
+<figure><img src="help/a-product.jpg" alt="Картка сукні" loading="lazy"><figcaption>Картка сукні: назва, опис, фото. Артикул — число, яке бачать і покупці, і ви</figcaption></figure>
+<h3>Ціна й архів</h3>
+<ul>
+<li><b>Ціна</b> — посилання «змінити ціну» вгорі картки, підтверджується Face ID. Ціна одна для всіх розмірів.</li>
+<li><b>Прибрати сукню</b> — <span class="k">Прибрати в архів</span> (Face ID). Історія замовлень і блокнота лишається. Не вийде, поки сукню хтось оплачує, вона в незакритому замовленні чи відкладена — спершу завершіть це.</li>
+<li>«Скоро знову в наявності» — коли сукня закінчиться, на сайті буде «Скоро в наявності», а не «Немає».</li>
+</ul>
+</section>
+
+<section id="stock"><h2>4. Поставка, мінус, продано</h2>
+<p>Біля кожного розміру в картці сукні — чотири кнопки:</p>
+<table><tr><th>Кнопка</th><th>Коли</th><th>Що відбувається</th></tr>
+<tr><td><span class="k">Продано</span></td><td>продали в магазині</td><td>−1, запис у блокноті</td></tr>
+<tr><td><span class="k">Поставка +</span></td><td>привезли сукні</td><td>+N, запис в історії картки</td></tr>
+<tr><td><span class="k">Мінус −</span></td><td>брак, загубили, помилка</td><td>−N з причиною, запис в історії</td></tr>
+<tr><td><span class="k">Відкласти</span></td><td>клієнтка просить притримати</td><td>розмір зникає з сайту до дати</td></tr></table>
+<figure><img src="help/a-product2.jpg" alt="Розміри й кнопки" loading="lazy"><figcaption>Розміри: «3 шт. · з них оплачено онлайн 1» — одна вже продана на сайті й чекає відправки</figcaption></figure>
+<p>Під розмірами — «Історія поставок і мінусів»: хто, коли й скільки.</p>
+</section>
+
+<section id="book"><h2>5. Блокнот</h2>
+<p>Блокнот — це <b>лише продажі</b>: у магазині й онлайн за день. Поставки сюди не пишуться (вони в історії картки).</p>
+<figure><img src="help/a-book.jpg" alt="Блокнот" loading="lazy"><figcaption>Блокнот за день: виручка магазину, онлайн і разом; нижче — кожен продаж</figcaption></figure>
+<h3>Записати продаж у магазині</h3>
+<ol><li><span class="k">+ Продаж у магазині</span> → почніть писати назву, колір, розмір або артикул.</li>
+<li>Оберіть сукню й розмір. Ціну можна змінити (знижка) і дописати примітку, напр. «оплата карткою».</li>
+<li>Записали помилково — <span class="k">видалити</span>: запис зникне, сукня повернеться в наявність.</li></ol>
+<figure><img src="help/a-sale.jpg" alt="Продаж у магазині" loading="lazy"><figcaption>Пошук сукні для продажу</figcaption></figure>
+<h3>Онлайн-замовлення в блокноті</h3>
+<p>Кожне оплачене за день замовлення має свій рядок: сума, а якщо була передоплата — розбивка <i>(300 ₴ + решта поштою)</i>. Лампочка показує, де посилка:</p>
+<ul>
+<li><span class="lamp" style="background:#c9c2b8"></span>ще не відправлено</li>
+<li><span class="lamp" style="background:#e39b2d"></span>їде до покупчині</li>
+<li><span class="lamp" style="background:#3f9b52"></span>забрали</li>
+<li><span class="lamp" style="background:#d0483a"></span>відмова, посилка повертається</li></ul>
+<p>Записи <b>ніколи не зникають</b>. Якщо замовлення потім скасували чи повернули — рядок обводиться червоним і пише, що сталось. Натисніть <span class="k">деталі</span>, щоб розгорнути замовлення повністю.</p>
+<figure><img src="help/a-book-open.jpg" alt="Деталі онлайн-замовлення в блокноті" loading="lazy"><figcaption>Розгорнуте замовлення прямо в блокноті</figcaption></figure>
+<p><span class="k">Звіт за період</span> — суми за тиждень, місяць чи будь-які дати.</p>
+</section>
+
+<section id="hold"><h2>6. Відкласти для клієнтки</h2>
+<ol><li><span class="k">Відкласти</span> у блокноті (або біля розміру в картці).</li>
+<li>Знайдіть сукню, вкажіть для кого (ім'я, звідки) і до якої дати.</li>
+<li>Список «Відкладено для клієнток» — у блокноті: <span class="k">Зняти</span> (не прийшла — сукня знову на сайті) або <span class="k">Продовжити</span> (нова дата).</li>
+<li>Прийшла й купила: <span class="k">Зняти</span> → <span class="k">+ Продаж у магазині</span>.</li></ol>
+<figure><img src="help/a-hold.jpg" alt="Відкласти" loading="lazy"><figcaption>Відкладене не можна купити на сайті, доки його не зняли</figcaption></figure>
+<div class="note">Якщо дата минула, а сукню не зняли — у Telegram магазину прийде нагадування. Відкласти не вийде, якщо саме цей розмір у цю хвилину оплачує покупчиня на сайті — спробуйте за 3–5 хвилин.</div>
+</section>
+
+<section id="orders"><h2>7. Онлайн-замовлення</h2>
+<p><span class="k">Замовлення</span> → <span class="k">До виконання</span>: усе, що чекає на вас. Найважливіше — нагорі, з червоною позначкою.</p>
+<figure><img src="help/a-orders.jpg" alt="Замовлення" loading="lazy"><figcaption>«Оплачено: пробити чек», «Потребує уваги» — і що саме зробити</figcaption></figure>
+<h3>Як відправити оплачене замовлення</h3>
+<ol><li>Розгорніть замовлення (стрілка праворуч).</li>
+<li>Знайдіть сукню, пробийте її в касі як звичайний продаж, роздрукуйте чек і покладіть у посилку.</li>
+<li>Натисніть <span class="k">Чек пробито</span>.</li>
+<li>Накладна Нової пошти створюється сама. <span class="k">Друк</span> — наліпка на посилку; ТТН можна скопіювати.</li>
+<li>Здайте посилку. Що її прийняли, сайт побачить сам — нічого натискати не треба.</li></ol>
+<figure><img src="help/a-order-open.jpg" alt="Розгорнуте замовлення" loading="lazy"><figcaption>Покупчиня, доставка, оплата, сукні й шлях посилки</figcaption></figure>
+<h3>Оплата</h3>
+<ul><li><b>1 сукня</b> — покупчиня обирає: передоплата (300 ₴) або вся сума. Решту при передоплаті вона платить на пошті (Контроль оплати).</li>
+<li><b>2 і більше</b> — лише повна оплата.</li>
+<li>Сайт гроші лише приймає. <b>Повертає гроші власниця вручну в кабінеті monobank</b>, а в адмінці потім ставить позначку.</li></ul>
+<p>Статус посилки (у дорозі, у відділенні, забрали, відмова) сайт оновлює сам; <span class="k">Оновити</span> — перевірити зараз.</p>
+</section>
+
+<section id="refuse"><h2>8. Відмова, повернення, обмін</h2>
+<h3>Покупчиня не забрала посилку</h3>
+<ol><li>Замовлення стає червоним «Потребує уваги: відмова».</li>
+<li>Посилка їде назад. Коли вона <b>фізично в магазині</b> — перевірте сукню й натисніть <span class="k">Посилка в магазині — повернути на сайт</span>. Сукня знову з'явиться на сайті (це можна зробити лише один раз).</li>
+<li>Якщо була повна оплата — власниця повертає суму мінус передоплату в monobank і ставить позначку.</li></ol>
+<h3>Обмін</h3>
+<p>Покупчиня оформлює обмін на сайті («Мої замовлення») протягом 14 днів після отримання. Заявка з'явиться в <span class="k">Замовлення</span> → <span class="k">Повернення</span>. Коли посилка прийде — <span class="k">Посилку отримано — позначити товари</span>, далі <span class="k">Обмін — нове замовлення</span>. Сукня, що повернулась, на сайт сама не додається — лише кнопкою.</p>
+<h3>Скасувати до відправки</h3>
+<p>Спершу поверніть гроші в monobank, потім — <span class="k">Скасувати — кошти повернуто</span>.</p>
+</section>
+
+<section id="phone"><h2>9. Замовлення з Instagram і телефону</h2>
+<ul><li><b>Доставкою</b> — тільки через <span class="k">Замовлення</span> → <span class="k">+ Створити</span>. Сайт дасть посилання на оплату, яке надсилаєте клієнтці.</li>
+<li><span class="k">Посилання для клієнток</span> — посилання на оплату довільної суми (доплата, особливе замовлення).</li>
+<li><b>Не записуйте замовлення з доставкою в блокнот</b> — блокнот лише для продажів у магазині.</li></ul>
+</section>
+
+<section id="chat"><h2>10. Звернення покупців (чат)</h2>
+<p>Покупчині пишуть із сайту («Консультація» або питання про конкретну сукню). Нові звернення — вгорі «Робочого місця»: <span class="k">Розгорнути</span>, відповідайте прямо там. Коли питання вирішене — <span class="k">Виконано → в архів</span>.</p>
+<figure><img src="help/a-chat.jpg" alt="Чат" loading="lazy"><figcaption>Звернення розгорнуте на «Робочому місці»</figcaption></figure>
+</section>
+
+<section id="owner"><h2>11. Розділи власниці</h2>
+<p>Ключі сервісів (monobank, Нова пошта, Telegram, пошта), документи й реквізити магазину, пристрої входу — відкриває <b>лише власниця</b>:</p>
+<ol><li>Відкрийте розділ → <span class="k">Надіслати код</span>.</li>
+<li>Код приходить на особисту пошту власниці й у її Telegram-бот. Діє 10 хвилин.</li>
+<li>Введіть код і підтвердіть Face ID — розділи відкриті 15 хвилин. <span class="k">Закрити розділи власниці</span> — закрити раніше.</li>
+<li>Кожна заміна ключа чи пристрою потребує <b>ще одного свіжого коду</b> + Face ID.</li></ol>
+<div class="warn">Код ніколи нікому не кажіть — ні продавчиням, ні «підтримці». Якщо код прийшов, а ви його не просили, — зайдіть у «Безпеку» й перевірте пристрої.</div>
+<figure><img src="help/a-security.jpg" alt="Безпека" loading="lazy"><figcaption>«Безпека»: пристрої, з яких можна увійти</figcaption></figure>
+</section>
+
+<section id="other"><h2>12. Аналітика, меню, налаштування</h2>
+<ul><li><span class="k">Аналітика</span> — продажі за період, найпопулярніші сукні, що шукають на сайті. Цифри збігаються з блокнотом.</li>
+<li><span class="k">Меню та фільтри</span> — розділи в меню сайту (напр. «Вечірні», «Літні») і які сукні в них.</li>
+<li><span class="k">Налаштування</span> — відділення відправки Нової пошти, передоплата й мінімальна сума, тарифи за кордон, таблиця розмірів, документи магазину.</li></ul>
+<figure class="ph"><img src="help/s-menu.jpg" alt="Меню сайту" loading="lazy"><figcaption>Так розділи виглядають у меню сайту на телефоні</figcaption></figure>
+</section>
+
+<section id="faq"><h2>13. Що робити, якщо…</h2>
+<table>
+<tr><th>Ситуація</th><th>Що робити</th></tr>
+<tr><td>Записали продаж не ту сукню</td><td>Блокнот → <span class="k">видалити</span> запис, записати правильно</td></tr>
+<tr><td>Привезли нову партію</td><td>Картка сукні → <span class="k">Поставка +</span> біля кожного розміру</td></tr>
+<tr><td>Знайшли брак</td><td><span class="k">Мінус −</span> → причина «брак»</td></tr>
+<tr><td>Замовлення «оплачене», а сукні немає</td><td>Позначка «немає товару» в замовленні. Якщо сукня знайшлась — <span class="k">Поставка +</span>, замовлення стане звичайним. Ні — повернути гроші в monobank і <span class="k">Скасувати — кошти повернуто</span></td></tr>
+<tr><td>Покупчиня питає, де посилка</td><td>Пошук у «Замовленнях» за телефоном чи прізвищем → ТТН і шлях посилки</td></tr>
+<tr><td>Не виходить увійти</td><td>Перевірте, що це пристрій із «Безпеки». Новий пристрій додає лише власниця</td></tr>
+<tr><td>Хочемо сховати сукню з сайту на час</td><td>Зніміть галочку «Показувати на сайті» → <span class="k">Зберегти</span></td></tr>
+</table>
+<a class="top" href="#login">↑ на початок</a>
+</section>
+</div>
+</body>
+</html>

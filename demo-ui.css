@@ -1,0 +1,16 @@
+.dm-bar{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.dm-bar__t{background:#2b2b27;color:#f8f5f0;border:0;border-radius:999px;padding:4px 11px;font:600 11px/1.4 inherit;letter-spacing:.08em;opacity:.92;text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+.dm-bar__m{position:absolute;left:0;bottom:40px;width:min(300px,calc(100vw - 24px));background:#fff;color:#2b2b27;border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px}
+.dm-bar__m[hidden]{display:none}
+.dm-bar__m p{margin:0 0 4px;color:#6b655c;font-size:13px}
+.dm-bar__m a,.dm-bar__m button{display:block;text-align:left;background:#f3efe8;border:0;border-radius:10px;padding:10px 12px;color:#2b2b27;text-decoration:none;font:inherit;cursor:pointer}
+.dm-bar__m .dm-reset{background:none;color:#9a3b2e;padding-left:2px}
+.dm-toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2147483001;background:#2b2b27;color:#fff;padding:10px 16px;border-radius:12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.dm-pay{position:fixed;inset:0;z-index:2147482999;background:rgba(30,28,25,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.dm-pay__c{background:#fff;color:#2b2b27;border-radius:18px;max-width:380px;width:100%;padding:24px 20px;text-align:center;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.dm-pay__b{display:inline-block;background:#2b2b27;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.1em;font-weight:600}
+.dm-pay__t{margin:14px 0 4px;color:#6b655c}
+.dm-pay__s{margin:0 0 12px;font-size:30px;font-weight:700}
+.dm-pay__n{margin:0 0 18px;font-size:13px;color:#6b655c}
+.dm-pay__ok,.dm-pay__x{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:600 16px/1 inherit;cursor:pointer}
+.dm-pay__ok{background:#2b2b27;color:#fff;margin-bottom:8px}.dm-pay__x{background:#f3efe8;color:#2b2b27}
